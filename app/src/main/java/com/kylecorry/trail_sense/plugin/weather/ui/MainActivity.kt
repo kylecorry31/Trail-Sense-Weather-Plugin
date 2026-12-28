@@ -1,7 +1,6 @@
 package com.kylecorry.trail_sense.plugin.weather.ui
 
 import android.Manifest
-import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.activity.enableEdgeToEdge
@@ -14,7 +13,7 @@ import com.kylecorry.trail_sense.plugin.weather.R
 
 class MainActivity : AndromedaActivity() {
 
-    private val permissions = mutableListOf(
+    private val permissions = listOf(
         Manifest.permission.ACCESS_COARSE_LOCATION,
         Manifest.permission.ACCESS_FINE_LOCATION
     )
@@ -31,13 +30,6 @@ class MainActivity : AndromedaActivity() {
 
         bindLayoutInsets()
     }
-
-    override fun onNewIntent(intent: Intent?) {
-        super.onNewIntent(intent)
-        intent ?: return
-        setIntent(intent)
-    }
-
 
     private fun bindLayoutInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root)) { v, windowInsets ->

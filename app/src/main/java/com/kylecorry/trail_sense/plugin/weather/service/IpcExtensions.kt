@@ -3,6 +3,7 @@ package com.kylecorry.trail_sense.plugin.weather.service
 import android.os.Bundle
 import com.kylecorry.andromeda.ipc.CODE_BAD_REQUEST
 import com.kylecorry.andromeda.ipc.CODE_OK
+import com.kylecorry.andromeda.ipc.CODE_SERVICE_UNAVAILABLE
 import com.kylecorry.andromeda.ipc.InterprocessCommunicationResponse
 import com.kylecorry.andromeda.json.toJsonBytes
 
@@ -29,4 +30,8 @@ fun success(payload: Any?): InterprocessCommunicationResponse {
 
 fun badRequest(): InterprocessCommunicationResponse {
     return InterprocessCommunicationResponse(CODE_BAD_REQUEST, Bundle(), null)
+}
+
+fun unavailable(): InterprocessCommunicationResponse {
+    return InterprocessCommunicationResponse(CODE_SERVICE_UNAVAILABLE, Bundle(), null)
 }

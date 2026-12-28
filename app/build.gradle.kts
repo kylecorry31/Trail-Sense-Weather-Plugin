@@ -13,11 +13,10 @@ android {
     defaultConfig {
         vectorDrawables.useSupportLibrary = true
         applicationId = "com.kylecorry.trail_sense.plugin.weather"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
-        versionCode = 2
+        versionCode = 3
         versionName = "0.1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
         create("github") {
@@ -62,8 +61,8 @@ android {
     }
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     packaging {
         resources.merges += "META-INF/LICENSE.md"
@@ -79,7 +78,7 @@ android {
 
 kotlin {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_11)
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -90,28 +89,15 @@ dependencies {
     implementation(libs.material)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
-    // Sol
-    implementation(libs.sol)
-
     // Andromeda
     implementation(libs.andromeda.core)
-    implementation(libs.andromeda.files)
     implementation(libs.andromeda.fragments)
     implementation(libs.andromeda.ipc)
     implementation(libs.andromeda.json)
     implementation(libs.andromeda.net)
-    implementation(libs.andromeda.permissions)
-
-    // Luna
-    implementation(libs.luna)
 
     // Testing
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    testImplementation(libs.junit.platform.runner)
     testImplementation(libs.junit.jupiter.api)
-    testImplementation(libs.junit.jupiter.params)
     testRuntimeOnly(libs.junit.jupiter.engine)
-    testImplementation(libs.mockito.kotlin)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }

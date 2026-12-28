@@ -22,3 +22,6 @@
 -keepnames class * extends android.os.Parcelable
 -keepnames class * extends java.io.Serializable
 -keep class * extends androidx.fragment.app.Fragment{}
+
+# Serialized with reflection, field names are part of the plugin API
+-keep class com.kylecorry.trail_sense.plugin.weather.models.** { *; }
